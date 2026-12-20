@@ -2,29 +2,29 @@
   "files": [
     {
       "arch": "x86_64",
-      "name": "Octet-0.2.1-linux-x86_64.tar.gz",
+      "name": "Octet-0.2.2-linux-x86_64.tar.gz",
       "os": "linux",
-      "sha256": "357bdc6837f5a52cba645552ca69e1b569df6dfb282c68ddd7a45771bdea5d11",
-      "size": 62018136,
-      "url": "https://raw.githubusercontent.com/helixn/octet-wallet/main/wallet/Octet-0.2.1-linux-x86_64.tar.gz"
+      "sha256": "b8feedb093a879c229693f4ecc52fa4dade4e078595d02edda1c3eb6f3f282d9",
+      "size": 62017588,
+      "url": "https://raw.githubusercontent.com/helixn/octet-wallet/main/wallet/Octet-0.2.2-linux-x86_64.tar.gz"
     },
     {
       "arch": "arm64",
-      "name": "Octet-0.2.1-macos-arm64.zip",
+      "name": "Octet-0.2.2-macos-arm64.zip",
       "os": "macos",
-      "sha256": "2f8858e84033f7ad5cf96d144ebfb20ff0f206755390c030a4ca21e5847949f5",
-      "size": 40670591,
-      "url": "https://raw.githubusercontent.com/helixn/octet-wallet/main/wallet/Octet-0.2.1-macos-arm64.zip"
+      "sha256": "b3fcca0429ad2907556f9dd18cac70fff218b2a10a7a8fbc7c04d47abe2962d9",
+      "size": 40669376,
+      "url": "https://raw.githubusercontent.com/helixn/octet-wallet/main/wallet/Octet-0.2.2-macos-arm64.zip"
     },
     {
       "arch": "x86_64",
-      "name": "Octet-0.2.1-windows-x86_64.exe",
+      "name": "Octet-0.2.2-windows-x86_64.exe",
       "os": "windows",
-      "sha256": "204f6409b5662cfc96d2b5279df2250723aa09b92da1067a6ae534d2acde2da6",
-      "size": 44783922,
-      "url": "https://raw.githubusercontent.com/helixn/octet-wallet/main/wallet/Octet-0.2.1-windows-x86_64.exe"
+      "sha256": "cdd3ef74b4b60ac84ba7ba2099187c8e923dbdf88f361287078e5fedff6a652b",
+      "size": 44781970,
+      "url": "https://raw.githubusercontent.com/helixn/octet-wallet/main/wallet/Octet-0.2.2-windows-x86_64.exe"
     }
   ],
-  "generated_at": "2026-12-19T13:49:29Z",
-  "version": "0.2.1"
+  "generated_at": "2026-12-20T13:53:47Z",
+  "version": "0.2.2"
 }
