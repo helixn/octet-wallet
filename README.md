@@ -1,38 +1,137 @@
-# Octet (VC)
+# Octet — настольный кошелёк
 
-Testnet coin with a shielded-pool roadmap: OctetHash PoW consensus, ML-DSA-65
-(post-quantum) transaction signatures, transparent and shielded transfers.
+Официальный кошелёк сети **Octet** (тикер протокола `VC`, адреса `vc1…`):
+прозрачные балансы, закрытый пул, майнинг, локальная нода, биржа и P2P-обмен —
+в одном приложении. Ключи и сид-фраза никогда не покидают ваш компьютер.
 
-The coin is named Octet. The ticker `VC` and the address prefix `vc1…` are
-protocol identifiers and stay unchanged.
+![Заставка кошелька](assets/intro.jpg)
 
-This repository publishes ready-to-run wallet installers only.
+Текущая сеть — **тестнет**: монета не имеет цены и обязательств, параметры
+сети на этапе тестирования могут перезапускаться с нуля.
 
-## Downloads
+## Что внутри
 
-| Platform | File |
+### Кошелёк
+Баланс, адрес `vc1…`, отправка и приём платежей. Для входящих показывается
+публичный коммит — код платежа, которым можно делиться. Сид-фраза из 24 слов
+(BIP-39, опционально 25-е слово-пассфраза) генерируется и хранится только у вас.
+
+![Кошелёк](assets/wallet.jpg)
+
+### Майнинг
+Инструктаж и запуск `gpu_miner` в соло или на пул, отправка джоб, статус.
+
+![Майнинг](assets/mining.jpg)
+
+### Нода
+Запуск и контроль локальной ноды `vicd` (RPC по умолчанию
+`127.0.0.1:9332`): высота, пиры, мемпул, параметры сети. Кошелёк умеет сам
+поднимать ноду и переключаться между сетями.
+
+![Нода](assets/node.jpg)
+
+### Пул
+Собственный майнинг-пул из коробки: майнеры подключаются адресом пула, пул
+раздаёт джобы ноды, комиссии считаются по коммиту.
+
+![Пул](assets/pool.jpg)
+
+### Биржа
+Некастодиальный стакан `Octet/USDT` на публичном сервисе
+[octethq.store](https://octethq.store): лимитные заявки прямо из кошелька,
+средства до исполнения остаются у вас.
+
+![Биржа](assets/exchange.jpg)
+
+### Обмен (P2P)
+Доска объявлений между кошельками — без биржи и без посредников. Объявление
+(объём, цена, Telegram-контакт) подписывается вашим ключом ML-DSA-65 и живёт
+15 минут; поиск идёт по локальной сети и по явно указанным адресам
+`IPv4:19473`. Расчёты участники переводят друг другу сами.
+
+**Честно:** это только доска объявлений. Кошелёк не держит средства, не
+гарантирует сделку и не знает, чем закончился договор — проверяйте объём,
+цену и контрагента. Дальше одной локальной сети объявление пока видят только
+те, кому вы сообщили ваш публичный адрес.
+
+![Обмен P2P](assets/swap.jpg)
+
+### Оформление
+Десятки тем (Vice City, NFS, Minecraft, Far Cry, CS:GO, Aurora, Noir…) и
+кинотеатральная заставка- ролик при запуске — с пропуском по Esc и умным кэшем,
+чтобы не лагало.
+
+![Темы](assets/theme.jpg)
+
+### О монете
+Параметры сети, ссылки, версия — всё на одном экране.
+
+![О монете](assets/about.jpg)
+
+## Сеть
+
+| Параметр | Значение |
+|---|---|
+| Сеть | testnet |
+| Консенсус | OctetHash (Proof of Work) |
+| Подписи транзакций | ML-DSA-65 (постквантовая схема) |
+| Адреса | `vc1…` (Bech32) |
+| Тикер | Octet (`VC`) |
+| Единица | DEC6: 1 Octet = 1 000 000 единиц |
+| Блок | ~60 секунд |
+| Награда за блок | 32 Octet |
+| Халвинг | каждые 2 000 000 блоков |
+| Genesis | `f69e764387a3bf1b232bc5014a326ec9bf4fd8ce3da38aa4e629f526b1d7111f` |
+| Bootnode | `octethq.store:443` |
+
+## Установка
+
+Свежие установщики лежат в каталоге [`wallet/`](wallet) этого репозитория,
+точные имена, размеры и SHA-256 — в
+[`wallet/manifest.json`](wallet/manifest.json).
+
+| Платформа | Файл |
 |---|---|
 | Windows x86_64 | `wallet/Octet-0.3.0-windows-x86_64.exe` |
 | Linux x86_64 | `wallet/Octet-0.3.0-linux-x86_64.tar.gz` |
 | macOS arm64 | `wallet/Octet-0.3.0-macos-arm64.zip` |
 
-Exact names, sizes and SHA-256 digests: [`wallet/manifest.json`](wallet/manifest.json).
-Verify a download before running it:
+Проверьте загрузку перед запуском:
+
+```bash
+sha256sum Octet-0.3.0-windows-x86_64.exe   # сверить с manifest.json
+```
+
+Прямые ссылки на бинарники (качаются любым способом, без git):
 
 ```
-sha256sum Octet-0.3.0-windows-x86_64.exe   # must match manifest.json
+https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-windows-x86_64.exe
+https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-linux-x86_64.tar.gz
+https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-macos-arm64.zip
 ```
 
-Wallet data (keys, seeds) is stored only on your machine:
-`%APPDATA%\Octet` (Windows), `~/Octet` (Linux, macOS). Never share it.
-On first start the wallet copies the data of an earlier `ViceCity` release
-into the new location; the old directory is left untouched.
+При клонировании репозитория целиком установщики весят >100 МБ и лежат в
+Git LFS — нужен установленный `git-lfs`.
 
-## Source code
+## Где хранятся данные кошелька
 
-The node and wallet source are not published in this repository; request
-access from the project owner. Exchange: `https://octethq.store`.
+- Windows: `%APPDATA%\Octet`
+- Linux, macOS: `~/Octet`
 
-## License
+Никогда и никому не передавайте 24 слова. Любой, кто их узнает, заберёт
+средства; восстановления через поддержку нет. При первом запуске после
+переименования проекта кошелёк сам переносит данные из старого каталога
+`ViceCity`, старый остаётся нетронутым.
 
-MIT — see [LICENSE](LICENSE).
+## Сборка из исходников
+
+Исходники и тесты: [github.com/helixn/octet](https://github.com/helixn/octet)
+(`app/octet`, сборка PyInstaller через `Octet.spec`, тесты `pytest`).
+Релизы собирает CI этого репозитория по тегу `wallet-v*` и публикует в
+`wallet/` через Git LFS.
+
+## Дорожная карта
+
+- закрытый пул (shielded) — активные испытания в тестнете;
+- P2P-ретрансляция объявлений за пределы локальной сети;
+- мейннет.
