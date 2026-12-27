@@ -80,8 +80,9 @@ Network parameters, links and version on one screen.
 | Ticker | Octet (`VC`) |
 | Unit | DEC6: 1 Octet = 1,000,000 units |
 | Block time | ~60 seconds |
-| Block subsidy | 32 Octet |
-| Halving | every 2,000,000 blocks |
+| Block subsidy | 32 Octet, halving each epoch |
+| Emission epochs | 6 × 2,000,000 blocks, then zero forever |
+| Hard supply cap | 126,000,000 Octet |
 | Genesis | `f69e764387a3bf1b232bc5014a326ec9bf4fd8ce3da38aa4e629f526b1d7111f` |
 | Bootnode | `octethq.store:443` |
 
@@ -99,7 +100,8 @@ Network parameters, links and version on one screen.
   and a strict 1 MiB block cap: rewriting history would require redoing the
   proof-of-work of every block after it.
 - **Unchangeable supply rules.** 60-second blocks, 32 Octet per block,
-  halving every 2,000,000 blocks — enforced by consensus code, not by trust.
+  halving every 2,000,000 blocks, hard cap 126,000,000 Octet, mining ends
+  after six epochs — enforced by consensus code, not by trust.
   Integer DEC6 arithmetic leaves no room for rounding exploits.
 - **Non-custodial by design.** Keys are generated locally and never
   transmitted. Exchange orders and P2P offers cannot move funds by
@@ -163,9 +165,30 @@ If you clone the whole repository, installers are stored in Git LFS
 - Linux, macOS: `~/Octet`
 
 Never share your 24 words with anyone. Whoever learns them takes your funds;
-there is no support desk that can restore anything. On first launch after
-the project rename the wallet migrates data from the old `ViceCity` folder
-automatically and leaves the original untouched.
+there is no support desk that can restore anything.
+
+## Emission — what gets mined, and for how long
+
+Supply is fixed by consensus code, from genesis, with no exceptions:
+
+| Epoch | Height range | Block reward | Epoch supply | Epoch length* |
+|---|---|---|---|---|
+| 1 | 0 – 1,999,999 | 32 Octet | 64,000,000 | ≈ 3.8 years |
+| 2 | 2,000,000 – 3,999,999 | 16 Octet | 32,000,000 | ≈ 3.8 years |
+| 3 | 4,000,000 – 5,999,999 | 8 Octet | 16,000,000 | ≈ 3.8 years |
+| 4 | 6,000,000 – 7,999,999 | 4 Octet | 8,000,000 | ≈ 3.8 years |
+| 5 | 8,000,000 – 9,999,999 | 2 Octet | 4,000,000 | ≈ 3.8 years |
+| 6 | 10,000,000 – 11,999,999 | 1 Octet | 2,000,000 | ≈ 3.8 years |
+| — | 12,000,000+ | **0 forever** | 0 | — |
+
+\* one block ≈ 60 s, so an epoch of 2,000,000 blocks ≈ 3.8 years.
+
+- At the current rate the network mints **≈ 16.82 million Octet per year**
+  (32 Octet × 525,600 blocks/year).
+- The reward halves every 2,000,000 blocks.
+- **Hard cap: 126,000,000 Octet — ever.**
+- Emission completes in **≈ 22.8 years**; after that no new Octet can ever
+  be created by mining. Fees only.
 
 ## Roadmap
 
