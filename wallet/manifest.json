@@ -1,3 +1,30 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:d7ad74b0537c9a7591f340490f2e56a5420417399bbfd97f98a63ced7f2dd6b8
-size 1086
+{
+  "files": [
+    {
+      "arch": "x86_64",
+      "name": "Octet-0.3.0-linux-x86_64.tar.gz",
+      "os": "linux",
+      "sha256": "60fce7fff31d780cc6e1a3f452f6d55a879d557e817a499204d1288113ae0408",
+      "size": 159661193,
+      "url": "https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-linux-x86_64.tar.gz"
+    },
+    {
+      "arch": "arm64",
+      "name": "Octet-0.3.0-macos-arm64.zip",
+      "os": "macos",
+      "sha256": "b4362eefb99b516683525676bd7e5126bb54b4395aa2f77e5ead5269c3c3ccb1",
+      "size": 138516670,
+      "url": "https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-macos-arm64.zip"
+    },
+    {
+      "arch": "x86_64",
+      "name": "Octet-0.3.0-windows-x86_64.exe",
+      "os": "windows",
+      "sha256": "a93272d2c29ea536ebb0730a4e8d85dd9457aafbe83db2d417b848e881617683",
+      "size": 142409271,
+      "url": "https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-windows-x86_64.exe"
+    }
+  ],
+  "generated_at": "2026-12-27T16:38:31Z",
+  "version": "0.3.0"
+}
