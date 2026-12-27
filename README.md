@@ -59,8 +59,7 @@ price and the counterparty yourself.
 
 ### Appearance
 A dozen themes (Vice City, NFS, Minecraft, Far Cry, CS:GO, Aurora, Noir…)
-and a cinematic intro film — skippable with Esc, backed by a smart frame
-cache so it never stutters.
+and a cinematic intro film, skippable with Esc.
 
 ![Themes](assets/theme.jpg)
 
@@ -127,7 +126,8 @@ not by promises.
 10. A closed (shielded) pool is already testing in the wallet.
 11. Full key custody with you: 24-word BIP-39 + optional passphrase.
 12. Interface in 10 languages.
-13. Real themes and an intro film that does not stutter.
+13. Native app for Windows, Linux and Apple Silicon — no Electron, no
+    browser bundled, no background server.
 14. Every release is built by CI and checked by 1,000+ automated tests.
 
 ## Install
