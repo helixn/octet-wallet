@@ -1,197 +1,79 @@
-# Octet — desktop wallet
+# Octet Wallet
 
-The official wallet of the **Octet** network (protocol ticker `VC`,
-`vc1…` addresses): transparent balances, a closed pool, mining, your own
-node, a non-custodial exchange and P2P swap — in one app. Keys and the seed
-phrase never leave your machine.
+**English** · [Русский](README.ru.md) &nbsp; | &nbsp; [Downloads and SHA-256 checksums](wallet/manifest.json)
 
-![Wallet intro film](assets/intro.jpg)
+Octet is a desktop wallet for the Octet network. It signs payments on your computer with **ML-DSA-65**, a post-quantum digital signature scheme. You can verify payments with your own node, manage transparent and shielded balances, and find other users’ exchange offers directly.
 
-The network currently runs as a **testnet**: the coin carries no price and no
-obligations, and testnet parameters may be reset during development.
+**Download Octet 0.3.0** &nbsp; [Windows x64](https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-windows-x86_64.exe) &nbsp; · &nbsp; [macOS for Apple Silicon](https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-macos-arm64.zip) &nbsp; · &nbsp; [Linux x64](https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-linux-x86_64.tar.gz)
 
-## What's inside
+> **Testnet.** Balances and network parameters may reset. Test coins have no guaranteed value or right of redemption. Use test funds only.
 
-### Wallet
-Balance, `vc1…` address, send and receive. Incoming payments can be credited
-to your public commit — a payment code you are free to share. The 24-word
-seed (BIP-39, optional 25th passphrase word) is generated and stored only on
-your computer.
+## Why post-quantum signatures matter now
 
-![Wallet](assets/wallet.jpg)
+When you send Octet, your wallet signs the payment details. Each node checks the signature against the transfer. Change the destination or amount after signing and the check fails.
 
-### Mining
-Setup guide and one-click launch of `gpu_miner`, solo or against a pool,
-with job stats.
+A sufficiently powerful quantum computer could one day let an attacker forge some widely used digital signatures. In a cryptocurrency network that relies on those signatures, nodes could accept a transfer the owner never approved.
 
-![Mining](assets/mining.jpg)
+Nobody knows when such a machine will exist. **Changing how a network authorizes payments takes time.** Wallets must be able to create the new signatures, nodes must agree on how to verify them, and holders may need to move funds to new addresses. [NIST recommends starting the transition now](https://csrc.nist.gov/projects/post-quantum-cryptography).
 
-### Node
-Launch and supervise a local full node (RPC on `127.0.0.1:9332`): height,
-peers, mempool and chain parameters. The wallet can start the node for you.
+Octet already uses **ML-DSA-65** for transaction signatures on its testnet. You can create a wallet, send a payment and have a node verify it under that standard today. [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) defines the signature scheme. It does not certify the wallet or protect a device whose keys have been stolen.
 
-![Node](assets/node.jpg)
+![Octet Wallet showing transparent, shielded and total balances alongside receiving addresses](assets/wallet.jpg)
 
-### Pool
-Built-in mining pool: miners connect to the pool address, the pool serves
-node jobs, fees are tracked by commit.
+## Payments and recovery
 
-![Pool](assets/pool.jpg)
+**Check the address before sending.** A transparent payment uses a `vc1…` address or its equivalent payment code. The amount is public. For a shielded payment, use the recipient’s `vcp1…` address. The wallet recognizes the address type and shows the transfer mode before you send. Shielded transfers are experimental.
 
-### Exchange
-Non-custodial `Octet/USDT` order book from [octethq.store](https://octethq.store):
-place limit orders straight from the wallet — funds stay in your hands until
-the trade matches.
+**Encryption for the recipient.** For shielded payments, Octet uses ML-KEM-768 to help establish the key that encrypts the payment details for the recipient. [NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) describes ML-KEM.
 
-![Exchange](assets/exchange.jpg)
+**Back up your keys before switching wallets.** If you create a wallet with a 24-word recovery phrase, record the words offline in order. Keep the optional passphrase separately if you set one. Creating or restoring a wallet can replace the active keys, so back up an existing wallet first.
 
-### Swap (P2P)
-A bulletin board between wallets — no exchange, no middleman. An offer
-(amount, price, Telegram contact) is signed by your ML-DSA-65 key and lives
-for 15 minutes; discovery runs over your local network and any explicitly
-typed `IPv4:19473` peers. Settlement happens between the two people directly.
+> **Using a shielded address?** The 24 words alone cannot recreate the original key needed to receive shielded payments. After the shielded address appears, keep an encrypted offline backup of `wallet.json`. This file contains private keys. Never share it, your words or your passphrase.
 
-**Honestly:** it is only a bulletin board. The wallet never holds funds,
-never guarantees a deal and cannot see how the trade ends — check amount,
-price and the counterparty yourself.
+Wallet data is stored in `%APPDATA%\Octet` on Windows and `~/Octet` on macOS and Linux.
 
-![P2P swap](assets/swap.jpg)
+## Exchange and P2P offers
 
-### Appearance
-A dozen themes (Vice City, NFS, Minecraft, Far Cry, CS:GO, Aurora, Noir…)
-and a cinematic intro film, skippable with Esc.
+| | Swap · direct P2P | Exchange · Octet/USDT |
+|---|---|---|
+| Find a price | Search signed offers by direction and amount, best price first. | Compare bids and asks in the order book. |
+| Place an offer | Publish a signed listing for 15 minutes. No exchange login is required. | Set a limit price in steps of 0.001 USDT per Octet. You can cancel open orders. |
+| Settle | You and the other participant arrange payment directly. There is no escrow or automatic transfer. | The operator holds deposits and settles trades against your exchange balance. |
 
-![Themes](assets/theme.jpg)
+In **Swap**, leave the peers field empty to search your local network. To reach a known participant on another network, enter a reachable IPv4 address and port, for example `192.0.2.10:19473`. Both wallets must be online.
 
-### About the coin
-Network parameters, links and version on one screen.
+Publishing makes your offer terms, public key and Telegram handle public. The signature lets another wallet check that the terms came from the signing key and have not changed. It cannot verify the person behind the handle, their balance or their willingness to pay.
 
-![About](assets/about.jpg)
+![Finding and publishing direct Octet and USDT offers in Swap](assets/swap.jpg)
 
-## Network
+[View the exchange order book](assets/exchange.jpg)
 
-| Parameter | Value |
-|---|---|
-| Network | testnet |
-| Consensus | OctetHash (Proof of Work) |
-| Transaction signatures | ML-DSA-65 (post-quantum) |
-| Addresses | `vc1…` (Bech32, checksummed) |
-| Ticker | Octet (`VC`) |
-| Unit | DEC6: 1 Octet = 1,000,000 units |
-| Block time | ~60 seconds |
-| Block subsidy | 32 Octet, halving each epoch |
-| Emission epochs | 6 × 2,000,000 blocks, then zero forever |
-| Hard supply cap | 126,000,000 Octet |
-| Genesis | `f69e764387a3bf1b232bc5014a326ec9bf4fd8ce3da38aa4e629f526b1d7111f` |
-| Bootnode | `octethq.store:443` |
+## Verify the network and mine
 
-## How the network defends itself
+- **[Run a full node](assets/node.jpg)** to check blocks and transactions on your own computer. Monitor the current height, connected peers and pending transactions to see whether your node is catching up.
+- **[Mine with a GPU](assets/mining.jpg)** solo or join a pool. The wallet shows job statistics so you can check that your hardware is working.
+- **[Run a mining pool](assets/pool.jpg)** to share work from your node with other miners and track pool fees.
 
-- **Post-quantum signatures.** Every transaction is signed with ML-DSA-65
-  (FIPS 204) — the NIST-standardised lattice scheme designed to stay secure
-  even against future quantum computers. Coins cannot be spent or moved
-  without the secret key; forged or mutated transactions are rejected at
-  consensus level.
-- **Genesis-bound signatures.** Transaction and P2P-offer signatures include
-  the chain's genesis hash, so nothing signed on one network can be replayed
-  on another.
-- **Work-based consensus.** OctetHash PoW with retargeting every 10 blocks
-  and a strict 1 MiB block cap: rewriting history would require redoing the
-  proof-of-work of every block after it.
-- **Unchangeable supply rules.** 60-second blocks, 32 Octet per block,
-  halving every 2,000,000 blocks, hard cap 126,000,000 Octet, mining ends
-  after six epochs — enforced by consensus code, not by trust.
-  Integer DEC6 arithmetic leaves no room for rounding exploits.
-- **Non-custodial by design.** Keys are generated locally and never
-  transmitted. Exchange orders and P2P offers cannot move funds by
-  themselves; every value transfer needs your fresh signature.
-- **Checksummed addresses.** A mistyped `vc1…` address fails its Bech32
-  checksum instead of silently burning funds.
+Running a node or mining requires the corresponding software and compatible hardware. Some components require a separate installation.
 
-No software is unbreakable, and this is a live testnet under continuous
-audit and testing — but every layer above is enforced by protocol rules,
-not by promises.
+## Supply and block rewards
 
-## Fourteen reasons to like it
+Octet uses OctetHash proof of work. The target block interval is **60 seconds**. The current schedule limits issuance to **126 million Octet**. Rewards change at fixed block heights, so the dates depend on actual block times.
 
-1. Post-quantum (ML-DSA-65) transaction security today, not "later".
-2. Its own audited-by-design PoW algorithm — OctetHash.
-3. Fast ~60-second blocks.
-4. Predictable, halving-based supply.
-5. Your own full node runs from inside the wallet.
-6. Built-in mining pool — spin yours up in minutes.
-7. GPU mining wired in: solo or pool, straight from the UI.
-8. Non-custodial exchange integration — orders without depositing coins.
-9. P2P swap board with cryptographically signed offers.
-10. A closed (shielded) pool is already testing in the wallet.
-11. Full key custody with you: 24-word BIP-39 + optional passphrase.
-12. Interface in 10 languages.
-13. Native app for Windows, Linux and Apple Silicon — no Electron, no
-    browser bundled, no background server.
-14. Every release is built by CI and checked by 1,000+ automated tests.
+| Block heights | New Octet per block | Octet issued in the period |
+|---|---:|---:|
+| 0–1,999,999 | 32 | 64,000,000 |
+| 2,000,000–3,999,999 | 16 | 32,000,000 |
+| 4,000,000–5,999,999 | 8 | 16,000,000 |
+| 6,000,000–7,999,999 | 4 | 8,000,000 |
+| 8,000,000–9,999,999 | 2 | 4,000,000 |
+| 10,000,000–11,999,999 | 1 | 2,000,000 |
+| 12,000,000 onward | 0 | 0 |
 
-## Install
+One Octet equals 1,000,000 base units. The protocol ticker is `VC`. [View network information in the wallet](assets/about.jpg).
 
-Fresh installers live in the [`wallet/`](wallet) directory; exact names,
-sizes and SHA-256 digests are in
-[`wallet/manifest.json`](wallet/manifest.json).
+## Downloads and appearance
 
-| Platform | File |
-|---|---|
-| Windows x86_64 | `wallet/Octet-0.3.0-windows-x86_64.exe` |
-| Linux x86_64 | `wallet/Octet-0.3.0-linux-x86_64.tar.gz` |
-| macOS arm64 | `wallet/Octet-0.3.0-macos-arm64.zip` |
+Download the package for your operating system above. Before opening it, compare its SHA-256 checksum with the matching filename in the [release manifest](wallet/manifest.json). If they differ, discard the download. The [wallet directory](wallet/) contains the current packages.
 
-Verify before running:
-
-```bash
-sha256sum Octet-0.3.0-windows-x86_64.exe   # must match manifest.json
-```
-
-Direct downloads (work with any downloader, no git needed):
-
-```
-https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-windows-x86_64.exe
-https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-linux-x86_64.tar.gz
-https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.3.0-macos-arm64.zip
-```
-
-If you clone the whole repository, installers are stored in Git LFS
-(`>100 MB` each), so `git-lfs` must be installed.
-
-## Where wallet data lives
-
-- Windows: `%APPDATA%\Octet`
-- Linux, macOS: `~/Octet`
-
-Never share your 24 words with anyone. Whoever learns them takes your funds;
-there is no support desk that can restore anything.
-
-## Emission — what gets mined, and for how long
-
-Supply is fixed by consensus code, from genesis, with no exceptions:
-
-| Epoch | Height range | Block reward | Epoch supply | Epoch length* |
-|---|---|---|---|---|
-| 1 | 0 – 1,999,999 | 32 Octet | 64,000,000 | ≈ 3.8 years |
-| 2 | 2,000,000 – 3,999,999 | 16 Octet | 32,000,000 | ≈ 3.8 years |
-| 3 | 4,000,000 – 5,999,999 | 8 Octet | 16,000,000 | ≈ 3.8 years |
-| 4 | 6,000,000 – 7,999,999 | 4 Octet | 8,000,000 | ≈ 3.8 years |
-| 5 | 8,000,000 – 9,999,999 | 2 Octet | 4,000,000 | ≈ 3.8 years |
-| 6 | 10,000,000 – 11,999,999 | 1 Octet | 2,000,000 | ≈ 3.8 years |
-| — | 12,000,000+ | **0 forever** | 0 | — |
-
-\* one block ≈ 60 s, so an epoch of 2,000,000 blocks ≈ 3.8 years.
-
-- At the current rate the network mints **≈ 16.82 million Octet per year**
-  (32 Octet × 525,600 blocks/year).
-- The reward halves every 2,000,000 blocks.
-- **Hard cap: 126,000,000 Octet — ever.**
-- Emission completes in **≈ 22.8 years**; after that no new Octet can ever
-  be created by mining. Fees only.
-
-## Roadmap
-
-- shielded (private) pool — currently testing;
-- P2P offer relay beyond the local network;
-- mainnet.
+The interface supports **10 languages** and [six visual themes](assets/theme.jpg). Each theme has its own colors, cover and [five-second opening film](assets/intro.jpg). Press **Esc** to skip it or turn it off in **Appearance**.
