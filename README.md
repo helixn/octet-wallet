@@ -27,7 +27,7 @@ with job stats.
 ![Mining](assets/mining.jpg)
 
 ### Node
-Launch and supervise a local `vicd` node (RPC on `127.0.0.1:9332`): height,
+Launch and supervise a local full node (RPC on `127.0.0.1:9332`): height,
 peers, mempool and chain parameters. The wallet can start the node for you.
 
 ![Node](assets/node.jpg)
@@ -126,7 +126,7 @@ not by promises.
 11. Full key custody with you: 24-word BIP-39 + optional passphrase.
 12. Interface in 10 languages.
 13. Real themes and an intro film that does not stutter.
-14. Fully open source: CI builds releases, 1,000+ automated tests.
+14. Every release is built by CI and checked by 1,000+ automated tests.
 
 ## Install
 
@@ -166,13 +166,6 @@ Never share your 24 words with anyone. Whoever learns them takes your funds;
 there is no support desk that can restore anything. On first launch after
 the project rename the wallet migrates data from the old `ViceCity` folder
 automatically and leaves the original untouched.
-
-## Build from source
-
-Sources and tests: [github.com/helixn/octet](https://github.com/helixn/octet)
-(`app/octet`, PyInstaller via `Octet.spec`, tests via `pytest`). Releases are
-built by that repository's CI on `wallet-v*` tags and published here through
-Git LFS.
 
 ## Roadmap
 
