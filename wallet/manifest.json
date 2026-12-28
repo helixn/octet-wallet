@@ -2,29 +2,29 @@
   "files": [
     {
       "arch": "x86_64",
-      "name": "Octet-0.4.0-linux-x86_64.tar.gz",
+      "name": "Octet-0.4.1-linux-x86_64.tar.gz",
       "os": "linux",
-      "sha256": "0e1621c563825025c1b362fc4c0d70219bb0e923c678051f72abe8e1b75e24b0",
-      "size": 159675648,
-      "url": "https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.4.0-linux-x86_64.tar.gz"
+      "sha256": "aa00ccbad42dfcb579fe571a9e5e06293ceef6d0a0cc608582abe7a0536fa648",
+      "size": 159678406,
+      "url": "https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.4.1-linux-x86_64.tar.gz"
     },
     {
       "arch": "arm64",
-      "name": "Octet-0.4.0-macos-arm64.zip",
+      "name": "Octet-0.4.1-macos-arm64.zip",
       "os": "macos",
-      "sha256": "0d18d663cba1437b4cbcc30d00093b7a92d8488acd99639ea75a4d624db17e06",
-      "size": 138532534,
-      "url": "https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.4.0-macos-arm64.zip"
+      "sha256": "2735258cff2a1b99f9bd50d2b1e6c4650403e2117a0bd195eab79fdffb029ffc",
+      "size": 138532405,
+      "url": "https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.4.1-macos-arm64.zip"
     },
     {
       "arch": "x86_64",
-      "name": "Octet-0.4.0-windows-x86_64.exe",
+      "name": "Octet-0.4.1-windows-x86_64.exe",
       "os": "windows",
-      "sha256": "118674c06db9fcccf7712e087ecd8460a6795ece04555ed579aa8818a55a1ac8",
-      "size": 142423707,
-      "url": "https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.4.0-windows-x86_64.exe"
+      "sha256": "38d46ea041c48245bd6876f9886710bd1c991799c8b87dfe6326f32fe4b591b7",
+      "size": 142423900,
+      "url": "https://media.githubusercontent.com/media/helixn/octet-wallet/main/wallet/Octet-0.4.1-windows-x86_64.exe"
     }
   ],
-  "generated_at": "2026-12-28T07:55:17Z",
-  "version": "0.4.0"
+  "generated_at": "2026-12-28T10:31:29Z",
+  "version": "0.4.1"
 }
